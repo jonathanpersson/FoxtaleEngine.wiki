@@ -7,7 +7,16 @@ Components are a basic part of the architecture of Foxtale. Put simply, they def
 Following are a few built-in components, and their uses.
 
 ### Transform2D
-The Transform2D component is the most essential component in Foxtale, all 2D entities (entities with Entity2D as base class) contain it. This component holds information regarding an entity's location in the scene, scale, rotation, etc.
+The Transform2D component is the most essential component in Foxtale, all 2D entities (entities with Entity2D as base class) contain it. This component holds information regarding an entity's location in the scene, scale, rotation, etc. On the Transform2D component, a position of (0, 0) is the origin point of a Scene2D's space. It is notable that by default UI entities (those deriving UIEntity) use the ScreenSpaceTransform component, not the base Transform2D.
+
+#### ScreenSpaceTransform
+The ScreenSpaceTransform is a type of Transform2D component which is meant to be used for UI elements, and any other entities rendered relative to the game window. As such, this is the default transform component used by all entities deriving the UIEntity class. On the ScreenSpaceTransform component, the position (0, 0) is the top left of the game window.
+
+#### Positions on Transform2D vs. ScreenSpaceTransform
+Other than differing on how the origin-point of each transform's 2D space, these two transforms' Y-axises are also mirrored. If an entity with a Transform2D component continually moves by one pixel in the positive direction along the Y-axis, it would be moving upward. An entity with a ScreenSpaceTransform with the same behavior would be moving downward.
+
+#### Using transforms
+In normal usage Transform components are among the most commonly interacted with, but it is unlikely you will have to specifically differentiate between Transform2D and ScreenSpaceTransform components in practice. This is because these components are automatically added to entities deriving Entity2D, or UIEntity, and can be accessed using the Transform property.
 
 ### Sprite
 Another fundamental component, and also the simplest of the Sprite components, holds a single (static) sprite.
