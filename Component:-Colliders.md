@@ -19,3 +19,6 @@ A `Polygon2D` defines a shape consisting of any number of vertices (`Vertex2D`),
 
 #### Tri2D => Polygon2D but Tri2D <=/=> Polygon2D
 Normally, a tri is a polygon with three vertices, and three edges connecting them. In Foxtale this is almost the case, however the `Tri2D` type does not contain instances of the edges connecting its vertices. This is a deliberate choice, as the edges connecting the vertices are *implicit*, there is only one possible way to arrange edges between the three vertices of a tri. As such a `Tri2D` can be converted to an instance of `Polygon2D` easily. However, as a `Polygon2D` can both contain any number of vertices, and **must** define edges, a `Tri2D` is not equivalent to a `Polygon2D`, even if the single case of a `Polygon2D` with three vertices may make it seem so.
+
+### Alternative colliders
+While Foxtale doesn't include any colliders that do not mainly rely on `Mesh2D` instances, it is possible to create custom colliders that do not. Custom collider components simply need to implement the ICollider interface, how the collider's `Intersects(ICollider collider)` method calculates collision is up to the implementation. It should however be noted that any instance of ICollider still needs to contain a `Mesh2D` instance, this is required for compatibility with built-in colliders, as they use meshes.
